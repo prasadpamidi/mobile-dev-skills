@@ -1,5 +1,6 @@
 ---
 name: mobile-ui-polish
+license: MIT
 description: >-
   Polish and review the details of native mobile UI (SwiftUI, UIKit, Jetpack Compose) so it feels
   deliberate rather than generic: states, feedback, touch, typography, numbers, corners, edges,
@@ -46,7 +47,12 @@ make it.
    parsing that ignores the locale's decimal separator, values truncated instead of rounded,
    colors or limits chosen by switching on display text that gets localized, a field and a
    stepper that update the same value and drift apart, hardcoded English next to localized
-   strings. Read the handlers and formatters, not only the view tree.
+   strings. Read the handlers and formatters, not only the view tree. Then check every number,
+   unit, date, and plural on the screen against a non-English locale: `String(format:)`, string
+   interpolation of a `Double`, a fixed date or time pattern, and hand-built plurals like
+   "item(s)" all ignore it. Use the platform formatters (`.formatted()`, `Measurement`,
+   `Text(_:format:)`; `NumberFormatter`/`DateFormat` with the user's locale on Android). A
+   finding that a format is wrong should name the locale effect, not only rounding.
 4. **Match the symptom** to a section of `references/details.md` and apply its fix in the
    project's own framework and tokens.
 5. **Verify at real speed.** Watch at normal speed first; then use slow animations (Simulator

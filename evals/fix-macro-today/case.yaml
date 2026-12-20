@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: fix-macro-today
+tags: [quality, fix]
+execution:
+  prompt: |
+    This is the Today screen of our nutrition app (SwiftUI, in Sources/MacroToday). We ship next week.
+    Polish it: fix the problems worth fixing before release, directly in the code. Keep the existing
+    structure and don't add dependencies. When you're done, list what you changed.
+  runs: 3
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Edit, Write, Skill]
+context:
+  scaffold_script: scaffold.sh

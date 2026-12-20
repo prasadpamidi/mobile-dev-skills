@@ -1,5 +1,6 @@
 ---
 name: mobile-app-design
+license: MIT
 description: >-
   Design, implement, redesign, or review native mobile app screens and flows for iOS and Android,
   including SwiftUI, UIKit, Jetpack Compose, and React Native. Use when a mobile interface feels

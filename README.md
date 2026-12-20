@@ -1,4 +1,4 @@
-# Mobile Dev Skills
+# Mobile Dev Skills: Agent Skills for SwiftUI, Jetpack Compose, iOS and Android
 
 **Make Claude Code, Codex, and Gemini build native iOS and Android apps that feel finished, not
 generated.** Focused Agent Skills for SwiftUI and Jetpack Compose: motion that reads as intentional,
@@ -13,7 +13,7 @@ Antoine van der Lee, loaded lean so they do not flood your context.
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-F05138?logo=swift&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?logo=jetpackcompose&logoColor=white)
 
-<img src="docs/demo-motion.svg" width="760" alt="Before: a SwiftUI card snaps open with no animation. With mobile-motion: it springs open, its chevron turns, and the details rise in after the card.">
+<img src="docs/eval-scorecard.gif" width="800" alt="Eval scorecard: the same SwiftUI review prompt run three times with and three times without the skills. With the skills the agent found 10.3 of 11 planted bugs on average; without, 8.0. The skills added the card that snaps open, the missing empty state, and calorie digits that shift width.">
 
 ```text
 /plugin marketplace add prasadpamidi/mobile-dev-skills
@@ -26,6 +26,9 @@ Codex: `codex plugin marketplace add prasadpamidi/mobile-dev-skills` · Gemini C
 
 ### Why these skills
 
+- **They are measured, not just claimed.** On a SwiftUI screen with 11 planted bugs, the same review
+  prompt found 10.3 bugs on average with the skills and 8.0 without (3 runs each,
+  [results](evals/reports/review-macro-today.json), [how it works](#evals)).
 - **They catch real bugs, not just style.** Run against a real fitness app, the motion and polish
   reviews found a decimal-comma bug that logs 10x calories, macro bars that break in every
   non-English locale, an error nudge that never renders, and a progress fill that freezes at 55%.
@@ -169,6 +172,27 @@ Clone this repository, then run:
 
 ```sh
 npx skills add https://github.com/prasadpamidi/mobile-dev-skills --skill mobile-motion
+```
+
+## Evals
+
+Each claim above comes from `claude plugin eval`, which runs every case with the plugin and again
+without it, then reports the difference.
+
+- **Trigger tests** (`evals/motion-*`, `polish-*`, `design-*`, `negative-*`): each skill fires on
+  everyday wording and stays quiet on unrelated Swift and Gradle work.
+- **Review quality** (`evals/review-macro-today`): an agent reviews
+  [`fixtures/macro-today`](fixtures/macro-today), a small SwiftUI screen with 11 planted bugs. One
+  grader per bug checks the review. The [answer key](fixtures/macro-today.answer-key.md) is never
+  copied into the agent's workspace.
+- **Fixes** (`evals/fix-macro-today`): the agent fixes the screen; graders read the edited files.
+  Both arms currently pass every check, so this case does not yet separate them.
+
+Run them yourself (needs `claude` signed in on the command line; the review pass costs about $1.50
+with the default judge):
+
+```bash
+claude plugin eval . --scaffold --allow-tools Edit Write --no-publish --max-cost-usd 10
 ```
 
 ## Add a skill

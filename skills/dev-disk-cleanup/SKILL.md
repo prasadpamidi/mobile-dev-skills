@@ -1,5 +1,6 @@
 ---
 name: dev-disk-cleanup
+license: MIT
 description: >-
   Find and reclaim disk space on a macOS mobile-dev machine: merged or dead git worktrees, Xcode
   DerivedData (including private build folders left in agent scratchpads and /tmp), simulator

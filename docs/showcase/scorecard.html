@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>mobile-dev-skills eval scorecard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--H:720px;--row:44px}
+html,body{width:1280px;height:var(--H);overflow:hidden;background:#0c0d10}
+body{font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#fff}
+#stage{position:relative;width:1280px;height:var(--H);background:radial-gradient(800px 600px at 80% 50%,#1c1e27 0%,#0c0d10 70%)}
+.copy{position:absolute;left:72px;top:0;bottom:0;width:400px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#8e8e93}
+h1{font-family:"SF Pro Display",-apple-system;font-weight:700;font-size:50px;line-height:1.04;letter-spacing:-.025em;margin-top:16px}
+.sub{margin-top:16px;font-size:18px;line-height:1.45;color:#b4b4bd}
+.stats{display:flex;gap:36px;margin-top:30px}
+.stat .v{font-family:"SF Pro Display",-apple-system;font-size:54px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.stat .v small{font-size:24px;color:#6e6e76;font-weight:600;letter-spacing:0}
+.stat .l{margin-top:8px;font-size:14px;font-weight:600;color:#8e8e93}
+.stat.with .v{color:#ff7a45}
+.panel{position:absolute;right:60px;top:50%;width:690px;transform:translateY(-50%);background:#15161c;border-radius:24px;padding:16px 26px 14px;box-shadow:0 0 0 1px #24252d,0 30px 60px rgba(0,0,0,.45)}
+.head,.row{display:grid;grid-template-columns:1fr 110px 110px;align-items:center}
+.head{height:40px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7c7c85;border-bottom:1px solid #24252d}
+.head span:nth-child(n+2),.row .dots{justify-self:center}
+.head .w{color:#ff8a5c}
+.row{height:var(--row);border-bottom:1px solid #1f2027;font-size:15px;color:#c9c9d1;position:relative}
+.row:last-child{border-bottom:0}
+.row .tint{position:absolute;inset:2px -12px;border-radius:10px;background:rgba(255,122,69,.10);opacity:0}
+.row .lab{position:relative}
+.dots{display:flex;gap:8px;position:relative}
+.dot{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #3a3b44}
+.foot{position:absolute;left:72px;bottom:20px;font-size:12px;color:#5d5e66}
+</style></head>
+<body><div id="stage">
+  <div class="copy">
+    <div class="eyebrow">mobile-dev-skills · eval</div>
+    <h1>Same prompt.<br>Same agent.</h1>
+    <p class="sub">A SwiftUI screen with 11 planted bugs, reviewed with and without the skills. Three runs each.</p>
+    <div class="stats">
+      <div class="stat with"><div class="v"><span id="sw">0</span><small> / 11</small></div><div class="l">bugs found with skills</div></div>
+      <div class="stat"><div class="v"><span id="so">0</span><small> / 11</small></div><div class="l">without</div></div>
+    </div>
+  </div>
+  <div class="panel"><div class="head"><span>Planted bug</span><span>Without</span><span class="w">With skills</span></div><div id="rows"></div></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+const D = {"case": "review-macro-today", "fixture": "fixtures/macro-today", "date": "2026-12-20", "claudeVersion": "2.1.353", "judgeModel": "sonnet", "runsPerArm": 3, "costUsd": 3.92, "meanFoundWith": 10.3, "meanFoundWithout": 8.0, "defects": [{"id": "d01-comma-parsing", "label": "Decimal comma dropped: \"1,5\" logs 15 portions", "with": [true, true, true], "without": [true, true, true]}, {"id": "d02-switch-on-label", "label": "Bar color keyed to translated label text", "with": [true, true, true], "without": [true, true, true]}, {"id": "d03-tap-target", "label": "18 pt tap target, not a button", "with": [true, true, true], "without": [true, true, true]}, {"id": "d04-digit-jitter", "label": "Calorie digits shift width", "with": [false, true, false], "without": [false, false, false]}, {"id": "d05-expand-snaps", "label": "Card snaps open, no animation", "with": [true, true, true], "without": [false, false, false]}, {"id": "d06-confirmation-never-shows", "label": "\"Added\" confirmation never shows", "with": [true, true, true], "without": [true, true, true]}, {"id": "d07-reduce-motion", "label": "Endless pulse ignores Reduce Motion", "with": [true, true, true], "without": [true, true, true]}, {"id": "d08-dateformatter-in-body", "label": "Date formatter rebuilt every render", "with": [true, true, true], "without": [true, true, true]}, {"id": "d09-plural-hardcoded", "label": "Hardcoded English \"serving(s)\"", "with": [true, true, true], "without": [true, true, true]}, {"id": "d10-water-format", "label": "Water amount ignores locale", "with": [true, true, true], "without": [true, true, true]}, {"id": "d11-empty-state", "label": "No empty state for no meals", "with": [true, true, true], "without": [false, false, false]}]};
+const rows = document.getElementById('rows');
+D.defects.forEach(d => {
+  const r = document.createElement('div'); r.className = 'row';
+  r.innerHTML = `<div class="tint"></div><div class="lab">${d.label}</div>` +
+    ['without', 'with'].map(a => `<div class="dots">${d[a].map(() => '<span class="dot"></span>').join('')}</div>`).join('');
+  rows.appendChild(r);
+});
+document.getElementById('foot').textContent =
+  `Measured with claude plugin eval, ${D.date}. Fixture, graders and raw results: github.com/prasadpamidi/mobile-dev-skills/tree/main/evals`;
+const cl = x => Math.max(0, Math.min(1, x)), out = x => 1 - Math.pow(1 - cl(x), 3);
+const pop = x => { x = cl(x); return x === 0 ? 0 : 1 + 0.25 * Math.sin(Math.PI * x) * (1 - x); };
+const LOOP = 6500;
+function render(ms) {
+  const t = ms % LOOP;
+  [...rows.children].forEach((r, i) => {
+    const p = out((t - 150 - i * 70) / 400);
+    r.style.opacity = p; r.style.transform = `translateY(${(1 - p) * 8}px)`;
+    const d = D.defects[i];
+    [['without', 1000, '#8e8e93'], ['with', 1900, '#ff7a45']].forEach(([a, start, color], k) => {
+      r.querySelectorAll('.dots')[k].querySelectorAll('.dot').forEach((dot, j) => {
+        const q = (t - start - i * 45 - j * 25) / 220, hit = d[a][j] && q > 0;
+        dot.style.background = hit ? color : 'transparent';
+        dot.style.boxShadow = hit ? 'none' : 'inset 0 0 0 1.5px #3a3b44';
+        dot.style.transform = `scale(${hit ? pop(q) : 1})`;
+      });
+    });
+    const gain = d.with.filter(Boolean).length > d.without.filter(Boolean).length;
+    r.querySelector('.tint').style.opacity = gain ? out((t - 3000 - i * 30) / 400) : 0;
+    r.querySelector('.lab').style.color = gain && t > 3000 ? '#fff' : '';
+  });
+  document.getElementById('so').textContent = (D.meanFoundWithout * out((t - 1000) / 1100)).toFixed(1);
+  document.getElementById('sw').textContent = (D.meanFoundWith * out((t - 1900) / 1100)).toFixed(1);
+}
+const q = new URLSearchParams(location.hash.slice(1));
+if (q.get('h') === '640') { const s = document.documentElement.style; s.setProperty('--H', '640px'); s.setProperty('--row', '39px'); }
+if (q.has('t')) render(+q.get('t'));
+else { const t0 = performance.now(); const f = n => { render(n - t0); requestAnimationFrame(f); }; requestAnimationFrame(f); }
+</script></body></html>
