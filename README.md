@@ -1,8 +1,38 @@
 # Mobile Dev Skills
 
-A modular marketplace of portable Agent Skills for the full mobile app development lifecycle. The
-collection is broad; each installable skill has a focused job, so people can pick only what they
-need. Skills use the shared `SKILL.md` format and work with Codex and Claude Code.
+**Make Claude Code, Codex, and Gemini build native iOS and Android apps that feel finished, not
+generated.** Focused Agent Skills for SwiftUI and Jetpack Compose: motion that reads as intentional,
+UI polish down to touch targets and tabular digits, platform-aware design, plus a curated set of
+well-known Swift, Compose, and Kotlin skills from Apple HIG, Google, JetBrains, Chris Banes, and
+Antoine van der Lee, loaded lean so they do not flood your context.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-D97757)
+![Codex](https://img.shields.io/badge/Codex-skills-black)
+![Gemini CLI](https://img.shields.io/badge/Gemini_CLI-extension-4285F4)
+![SwiftUI](https://img.shields.io/badge/SwiftUI-F05138?logo=swift&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?logo=jetpackcompose&logoColor=white)
+
+```text
+/plugin marketplace add prasadpamidi/mobile-dev-skills
+/plugin install mobile-motion@mobile-dev-skills
+```
+
+Codex: `codex plugin marketplace add prasadpamidi/mobile-dev-skills` · Gemini CLI:
+`gemini extensions install https://github.com/prasadpamidi/mobile-dev-skills` · Any agent:
+[`./install.sh`](#any-agent-install-script)
+
+### Why these skills
+
+- **They catch real bugs, not just style.** Run against a real fitness app, the motion and polish
+  reviews found a decimal-comma bug that logs 10x calories, macro bars that break in every
+  non-English locale, an error nudge that never renders, and a progress fill that freezes at 55%.
+- **They respect your codebase.** Before proposing tokens or styles, they search your design system
+  and reuse what exists.
+- **They trigger when they should.** Trigger evals check each skill fires on everyday requests and
+  stays quiet on unrelated work (`claude plugin eval .`).
+- **They stay light.** Every skill ships with its always-on context cost; an iOS app needs about
+  1,000 tokens for the full set.
 
 ## What belongs here
 
