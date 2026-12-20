@@ -84,6 +84,214 @@
       "skills": [
         "./"
       ]
+    },
+    {
+      "name": "android-compose",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/android/skills.git",
+        "path": "jetpack-compose"
+      },
+      "description": "External (Android (Google), android/skills): Compose performance and adaptive layouts for phones, foldables, and tablets.",
+      "author": {
+        "name": "Android (Google)"
+      },
+      "homepage": "https://github.com/android/skills",
+      "repository": "https://github.com/android/skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./jetpack-compose-performance",
+        "./adaptive"
+      ]
+    },
+    {
+      "name": "android-navigation-3",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/android/skills.git",
+        "path": "navigation/navigation-3"
+      },
+      "description": "External (Android (Google), android/skills): Navigation 3 setup and migration.",
+      "author": {
+        "name": "Android (Google)"
+      },
+      "homepage": "https://github.com/android/skills",
+      "repository": "https://github.com/android/skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "android-edge-to-edge",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/android/skills.git",
+        "path": "system/edge-to-edge"
+      },
+      "description": "External (Android (Google), android/skills): Edge-to-edge display and window insets.",
+      "author": {
+        "name": "Android (Google)"
+      },
+      "homepage": "https://github.com/android/skills",
+      "repository": "https://github.com/android/skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "android-testing-setup",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/android/skills.git",
+        "path": "testing/testing-setup"
+      },
+      "description": "External (Android (Google), android/skills): Android test infrastructure setup.",
+      "author": {
+        "name": "Android (Google)"
+      },
+      "homepage": "https://github.com/android/skills",
+      "repository": "https://github.com/android/skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "android-agp-9-upgrade",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/android/skills.git",
+        "path": "build-system/agp/agp-9-upgrade"
+      },
+      "description": "External (Android (Google), android/skills): Upgrade a project to Android Gradle Plugin 9.",
+      "author": {
+        "name": "Android (Google)"
+      },
+      "homepage": "https://github.com/android/skills",
+      "repository": "https://github.com/android/skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "compose-kotlin",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/chrisbanes/skills.git",
+        "path": "skills"
+      },
+      "description": "External (Chris Banes, chrisbanes/skills): Compose animations, component design, state and effects, UI testing; Kotlin coroutines/Flow and API design. Six of the repo's skills, without its workflow skills.",
+      "author": {
+        "name": "Chris Banes"
+      },
+      "homepage": "https://github.com/chrisbanes/skills",
+      "repository": "https://github.com/chrisbanes/skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./compose-animations",
+        "./compose-component-design",
+        "./compose-state-and-effects",
+        "./compose-ui-testing-patterns",
+        "./kotlin-concurrency-and-flow",
+        "./kotlin-api-design"
+      ]
+    },
+    {
+      "name": "kotlin-tooling",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Kotlin/kotlin-agent-skills.git",
+        "path": "skills"
+      },
+      "description": "External (JetBrains, Kotlin/kotlin-agent-skills): Opt-in migrations: Java to Kotlin, KMP CocoaPods to SwiftPM, Kotlin/Native build performance.",
+      "author": {
+        "name": "JetBrains"
+      },
+      "homepage": "https://github.com/Kotlin/kotlin-agent-skills",
+      "repository": "https://github.com/Kotlin/kotlin-agent-skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./kotlin-tooling-java-to-kotlin",
+        "./kotlin-tooling-cocoapods-spm-migration",
+        "./kotlin-tooling-native-build-performance"
+      ]
+    },
+    {
+      "name": "swiftui-expert",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/AvdLee/SwiftUI-Agent-Skill.git",
+        "path": "skills/swiftui-expert-skill"
+      },
+      "description": "External (Antoine van der Lee, AvdLee/SwiftUI-Agent-Skill): SwiftUI best practices, state management, modern APIs, and performance.",
+      "author": {
+        "name": "Antoine van der Lee"
+      },
+      "homepage": "https://github.com/AvdLee/SwiftUI-Agent-Skill",
+      "repository": "https://github.com/AvdLee/SwiftUI-Agent-Skill",
+      "license": "MIT",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "swift-concurrency",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill.git",
+        "path": "skills/swift-concurrency"
+      },
+      "description": "External (Antoine van der Lee, AvdLee/Swift-Concurrency-Agent-Skill): async/await, actors, Sendable, Swift 6 migration and data-race fixes.",
+      "author": {
+        "name": "Antoine van der Lee"
+      },
+      "homepage": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill",
+      "repository": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill",
+      "license": "MIT",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "swift-testing",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/AvdLee/Swift-Testing-Agent-Skill.git",
+        "path": "swift-testing-expert"
+      },
+      "description": "External (Antoine van der Lee, AvdLee/Swift-Testing-Agent-Skill): Swift Testing: writing tests, XCTest migration, parameterized tests.",
+      "author": {
+        "name": "Antoine van der Lee"
+      },
+      "homepage": "https://github.com/AvdLee/Swift-Testing-Agent-Skill",
+      "repository": "https://github.com/AvdLee/Swift-Testing-Agent-Skill",
+      "license": "MIT",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
     }
   ]
 }

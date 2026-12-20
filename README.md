@@ -26,16 +26,51 @@ reusable workflow of its own.
 
 ### External skills
 
-Listed in the Claude Code marketplace but installed from their authors' repositories. This repo
-does not copy or redistribute them, and they update from upstream.
+Listed in the Claude Code marketplace but loaded from their authors' repositories. This repo does not
+copy or redistribute them, and they update from upstream. Each entry loads only the skills named
+here, not the whole upstream repo, to keep context small. Always-on cost is what the skill listing
+adds to every session (measured with `claude plugin details`).
 
-| Area | Skill | What it helps with | Source |
-| --- | --- | --- | --- |
-| Design | Apple HIG (`apple-hig`) | Apple Human Interface Guidelines reference for agents: component specs, measurements, platform conventions, and an iPhone Duo workflow. By Justin Wetch; MIT for its own code, with Apple-derived content noted in its `NOTICE`. | [justinwetch/HIGAgentSkills](https://github.com/justinwetch/HIGAgentSkills) |
+| Plugin | Skills | Source | License | Always-on |
+| --- | --- | --- | --- | --- |
+| `apple-hig` | Apple HIG reference, `/duo` | [justinwetch/HIGAgentSkills](https://github.com/justinwetch/HIGAgentSkills) (Apple-derived content noted in its `NOTICE`) | MIT | ~220 tok |
+| `swiftui-expert` | `swiftui-expert-skill` | [AvdLee/SwiftUI-Agent-Skill](https://github.com/AvdLee/SwiftUI-Agent-Skill) | MIT | ~220 tok |
+| `swift-concurrency` | `swift-concurrency` | [AvdLee/Swift-Concurrency-Agent-Skill](https://github.com/AvdLee/Swift-Concurrency-Agent-Skill) | MIT | ~70 tok |
+| `swift-testing` | `swift-testing-expert` | [AvdLee/Swift-Testing-Agent-Skill](https://github.com/AvdLee/Swift-Testing-Agent-Skill) | MIT | ~100 tok |
+| `android-compose` | `jetpack-compose-performance`, `adaptive` | [android/skills](https://github.com/android/skills) | Apache-2.0 | ~300 tok |
+| `android-navigation-3` | `navigation-3` | android/skills | Apache-2.0 | ~105 tok |
+| `android-edge-to-edge` | `edge-to-edge` | android/skills | Apache-2.0 | ~85 tok |
+| `android-testing-setup` | `testing-setup` | android/skills | Apache-2.0 | ~60 tok |
+| `android-agp-9-upgrade` | `agp-9-upgrade` | android/skills | Apache-2.0 | ~50 tok |
+| `compose-kotlin` | `compose-animations`, `compose-component-design`, `compose-state-and-effects`, `compose-ui-testing-patterns`, `kotlin-concurrency-and-flow`, `kotlin-api-design` | [chrisbanes/skills](https://github.com/chrisbanes/skills) | Apache-2.0 | ~450 tok |
+| `kotlin-tooling` (opt-in) | Java to Kotlin, KMP CocoaPods to SwiftPM, Kotlin/Native build performance | [Kotlin/kotlin-agent-skills](https://github.com/Kotlin/kotlin-agent-skills) | Apache-2.0 | ~295 tok |
 
-Claude Code: `/plugin install apple-hig@mobile-dev-skills`. Codex and Gemini CLI: follow the
-upstream README (for example, clone it into `~/.agents/skills/apple-hig` and `git pull` to update).
-`mobile-app-design` and `mobile-ui-polish` use it for exact Apple specs when it is installed.
+Not listed, install from the source if you need them: [dpearson2699/swift-ios-skills](https://github.com/dpearson2699/swift-ios-skills)
+for Apple framework coverage (PolyForm Perimeter license: install from its own marketplace, one
+themed bundle at a time, never `all-ios-skills` plus bundles), and Apple's Xcode 27 skills
+(`xcrun agent skills export ~/.agents/skills`, keep local).
+
+Claude Code installs any of these with `/plugin install <plugin>@mobile-dev-skills`. Codex and Gemini
+CLI: install from the upstream repo (for example `npx skills add <repo> --skill <name>`).
+
+## Use the skills in an app repo
+
+Agents pick a skill by matching the request against skill descriptions, and every installed skill's
+description competes for a fixed share of context. Three things make the right skill fire:
+
+1. **Install few skills, per project.** Copy [`templates/app-repo/.claude/settings.json`](templates/app-repo/.claude/settings.json)
+   into the app repo and keep only the plugins that platform needs (an iOS-only app needs about
+   1,000 tokens of always-on context; everything listed above is about 2,400). Do not also install
+   overlapping skills at user level, and remove duplicate bundles: duplicates crowd out
+   descriptions.
+2. **Say which skill to use.** Copy [`templates/app-repo/AGENTS.md`](templates/app-repo/AGENTS.md)
+   (a table of task → skill) and [`templates/app-repo/CLAUDE.md`](templates/app-repo/CLAUDE.md)
+   (`@AGENTS.md`, so Claude Code reads the same table). Codex reads `AGENTS.md` directly; for Gemini
+   CLI, link it as `GEMINI.md`. [`templates/app-repo/.claude/rules/mobile-skills.md`](templates/app-repo/.claude/rules/mobile-skills.md)
+   adds a reminder only while Swift or Kotlin files are being edited.
+3. **Install once per person.** Project settings register the marketplace after the folder is
+   trusted, but plugins loaded from other repositories still need one install each:
+   `claude plugin install <plugin>@mobile-dev-skills --scope project`.
 
 `mobile-app-design` is the first focused listing, not the name or full scope of the marketplace.
 Add more installable skills under `skills/<skill-name>/SKILL.md`. The installer lists available
@@ -112,7 +147,9 @@ npx skills add https://github.com/prasadpamidi/mobile-dev-skills --skill mobile-
 4. Confirm the root installer can discover it; do not rename its `name` field separately from its
    install name.
 5. Add a plugin entry for it in `.claude-plugin/marketplace.json` and run `claude plugin validate .`.
-6. On every release, bump `version` in `.claude-plugin/marketplace.json` (changed skills),
+6. Add trigger cases under `evals/` (a prompt that should, or should not, invoke the skill) and run
+   `claude plugin eval . --ablation none --no-publish` (needs `claude` signed in on the command line).
+7. On every release, bump `version` in `.claude-plugin/marketplace.json` (changed skills),
    `plugin.json`, and `gemini-extension.json` so plugin and extension updates pick it up.
 
 ## Licensing and attribution
