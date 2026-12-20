@@ -13,19 +13,19 @@ Antoine van der Lee, loaded lean so they do not flood your context.
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-F05138?logo=swift&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?logo=jetpackcompose&logoColor=white)
 
-<img src="docs/eval-scorecard.gif" width="800" alt="Eval scorecard: the same SwiftUI review prompt run three times with and three times without the skills. With the skills the agent found 10.3 of 11 planted bugs on average; without, 8.3. The skills added the card that snaps open and calorie digits that shift width.">
-
-```text
-/plugin marketplace add prasadpamidi/mobile-dev-skills
-/plugin install mobile-motion@mobile-dev-skills
-```
+<img src="docs/redesign-3runs.jpg" width="800" alt="Six screenshots of the same calorie-tracker screen redesigned by an agent. Top row, without skills: three similar layouts with a ring around 760 kcal left, two with the Banana quick-add chip cut off at the screen edge. Bottom row, with the mobile-app-design skill: a large 760 kcal left figure, a segmented bar with one segment per meal, visible protein, carbs and fat bars, and quick-add items that fit.">
 
 Same redesign prompt, three runs each, screenshots from the iOS Simulator. Top row: the agent
 alone. Bottom row: with `mobile-app-design`. With the skill, every run leads with one large number,
 shows progress per meal, keeps macros visible, and fits the quick-add row on screen; without it,
 every run falls back to a ring and two of three clip the last chip.
 
-<img src="docs/redesign-3runs.jpg" width="800" alt="Six screenshots of the same calorie-tracker screen redesigned by an agent. Top row, without skills: three similar layouts with a ring around 760 kcal left, two with the Banana quick-add chip cut off at the screen edge. Bottom row, with the mobile-app-design skill: a large 760 kcal left figure, a segmented bar with one segment per meal, visible protein, carbs and fat bars, and quick-add items that fit.">
+<img src="docs/eval-scorecard.gif" width="800" alt="Eval scorecard: the same SwiftUI review prompt run three times with and three times without the skills. With the skills the agent found 10.3 of 11 planted bugs on average; without, 8.3. The skills added the card that snaps open and calorie digits that shift width.">
+
+```text
+/plugin marketplace add prasadpamidi/mobile-dev-skills
+/plugin install mobile-app-design@mobile-dev-skills
+```
 
 Codex: `codex plugin marketplace add prasadpamidi/mobile-dev-skills` · Gemini CLI:
 `gemini extensions install https://github.com/prasadpamidi/mobile-dev-skills` · Any agent:
