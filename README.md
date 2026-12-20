@@ -24,6 +24,19 @@ reusable workflow of its own.
 | Design | [Mobile UI Polish](skills/mobile-ui-polish/SKILL.md) | Polish and review the details of native screens (states, touch, type, numbers, corners, edges, icons) so they feel deliberate, not generic. | `mobile-ui-polish` |
 | Maintenance | [Dev Disk Cleanup](skills/dev-disk-cleanup/SKILL.md) | Reclaim disk space on a macOS dev machine: merged worktrees, DerivedData, temp builds, simulators, and caches, with a confirmation before each deletion. | `dev-disk-cleanup` |
 
+### External skills
+
+Listed in the Claude Code marketplace but installed from their authors' repositories. This repo
+does not copy or redistribute them, and they update from upstream.
+
+| Area | Skill | What it helps with | Source |
+| --- | --- | --- | --- |
+| Design | Apple HIG (`apple-hig`) | Apple Human Interface Guidelines reference for agents: component specs, measurements, platform conventions, and an iPhone Duo workflow. By Justin Wetch; MIT for its own code, with Apple-derived content noted in its `NOTICE`. | [justinwetch/HIGAgentSkills](https://github.com/justinwetch/HIGAgentSkills) |
+
+Claude Code: `/plugin install apple-hig@mobile-dev-skills`. Codex and Gemini CLI: follow the
+upstream README (for example, clone it into `~/.agents/skills/apple-hig` and `git pull` to update).
+`mobile-app-design` and `mobile-ui-polish` use it for exact Apple specs when it is installed.
+
 `mobile-app-design` is the first focused listing, not the name or full scope of the marketplace.
 Add more installable skills under `skills/<skill-name>/SKILL.md`. The installer lists available
 skills and lets people choose one by name or from a menu.

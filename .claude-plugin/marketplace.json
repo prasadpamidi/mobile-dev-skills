@@ -65,6 +65,25 @@
       "repository": "https://github.com/prasadpamidi/mobile-dev-skills",
       "license": "MIT",
       "category": "development"
+    },
+    {
+      "name": "apple-hig",
+      "source": {
+        "source": "github",
+        "repo": "justinwetch/HIGAgentSkills"
+      },
+      "description": "External: Apple Human Interface Guidelines reference for agents by Justin Wetch, installed from its own repository. Exact component specs, measurements, and platform conventions for iOS, iPadOS, macOS, tvOS, visionOS, and watchOS, plus a /duo workflow.",
+      "author": {
+        "name": "Justin Wetch"
+      },
+      "homepage": "https://github.com/justinwetch/HIGAgentSkills",
+      "repository": "https://github.com/justinwetch/HIGAgentSkills",
+      "license": "MIT",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
     }
   ]
 }

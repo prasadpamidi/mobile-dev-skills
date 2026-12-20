@@ -100,3 +100,11 @@ This skill guides design and implementation choices; it does not require a parti
 brand's distinctive language, use platform conventions as defaults rather than inflexible laws, and
 explain intentional exceptions. Prefer clear, durable, accessible interfaces over novelty that makes
 the task harder.
+
+## Companion skills
+
+When the `apple-hig` skill is installed (Apple Human Interface Guidelines, from
+<https://github.com/justinwetch/HIGAgentSkills>), use it for exact Apple component specs,
+measurements, and platform conventions instead of recalling them; this skill decides the direction,
+`apple-hig` supplies the platform facts. Use `mobile-motion` for animation and `mobile-ui-polish`
+for a detail-level pass. If a companion is not installed, continue without it.
