@@ -1,0 +1,297 @@
+{
+  "name": "mobile-dev-skills",
+  "description": "Focused Agent Skills for mobile app development: design, motion, UI polish, and dev-machine maintenance.",
+  "owner": {
+    "name": "Prasad Pamidi",
+    "url": "https://github.com/prasadpamidi"
+  },
+  "plugins": [
+    {
+      "name": "dev-disk-cleanup",
+      "source": "./",
+      "skills": [
+        "./skills/dev-disk-cleanup"
+      ],
+      "description": "Find and reclaim disk space on a macOS mobile-dev machine: merged or dead git worktrees, Xcode DerivedData (including private build folders left in agent scratchpads and /tmp), simulator devices and runtimes, DeviceSupport, package-manager and agent caches. Use when the disk is filling up, a build fails with \"no space left on device\", or the user asks to clean worktrees, DerivedData, simulators, or caches.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Prasad Pamidi"
+      },
+      "repository": "https://github.com/prasadpamidi/mobile-dev-skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "mobile-app-design",
+      "source": "./",
+      "skills": [
+        "./skills/mobile-app-design"
+      ],
+      "description": "Design, implement, redesign, or review native mobile app screens and flows for iOS and Android, including SwiftUI, UIKit, Jetpack Compose, and React Native. Use when a mobile interface feels generic, when adapting an existing app, or when a task needs platform-aware interaction design, responsive layouts, accessibility, and polished implementation. Not for web-only marketing pages.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Prasad Pamidi"
+      },
+      "repository": "https://github.com/prasadpamidi/mobile-dev-skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "mobile-motion",
+      "source": "./",
+      "skills": [
+        "./skills/mobile-motion"
+      ],
+      "description": "Choose, implement, and review UI motion in native mobile apps (SwiftUI and Jetpack Compose): state changes, enter/exit, value updates, feedback, loading, gestures, and reordering. Uses a small shared motion-token set, prefers platform motion over custom curves, and always handles Reduce Motion and haptics. Use when the user asks to animate a view, make a change feel smooth, add a success/error/loading moment, pick durations or springs, replace hardcoded animation values with tokens, or audit an app's animations.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Prasad Pamidi"
+      },
+      "repository": "https://github.com/prasadpamidi/mobile-dev-skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "mobile-ui-polish",
+      "source": "./",
+      "skills": [
+        "./skills/mobile-ui-polish"
+      ],
+      "description": "Polish and review the details of native mobile UI (SwiftUI, UIKit, Jetpack Compose) so it feels deliberate rather than generic: states, feedback, touch, typography, numbers, corners, edges, icons, alignment, and motion choices. Use when a screen \"feels off\", looks AI-generated or templated, jumps between states, responds awkwardly to taps, or needs a quick or full polish review before shipping. For whole-screen direction use mobile-app-design; for building animations use mobile-motion.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Prasad Pamidi"
+      },
+      "repository": "https://github.com/prasadpamidi/mobile-dev-skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "apple-hig",
+      "source": {
+        "source": "github",
+        "repo": "justinwetch/HIGAgentSkills"
+      },
+      "description": "External: Apple Human Interface Guidelines reference for agents by Justin Wetch, installed from its own repository. Exact component specs, measurements, and platform conventions for iOS, iPadOS, macOS, tvOS, visionOS, and watchOS, plus a /duo workflow.",
+      "author": {
+        "name": "Justin Wetch"
+      },
+      "homepage": "https://github.com/justinwetch/HIGAgentSkills",
+      "repository": "https://github.com/justinwetch/HIGAgentSkills",
+      "license": "MIT",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "android-compose",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/android/skills.git",
+        "path": "jetpack-compose"
+      },
+      "description": "External (Android (Google), android/skills): Compose performance and adaptive layouts for phones, foldables, and tablets.",
+      "author": {
+        "name": "Android (Google)"
+      },
+      "homepage": "https://github.com/android/skills",
+      "repository": "https://github.com/android/skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./jetpack-compose-performance",
+        "./adaptive"
+      ]
+    },
+    {
+      "name": "android-navigation-3",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/android/skills.git",
+        "path": "navigation/navigation-3"
+      },
+      "description": "External (Android (Google), android/skills): Navigation 3 setup and migration.",
+      "author": {
+        "name": "Android (Google)"
+      },
+      "homepage": "https://github.com/android/skills",
+      "repository": "https://github.com/android/skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "android-edge-to-edge",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/android/skills.git",
+        "path": "system/edge-to-edge"
+      },
+      "description": "External (Android (Google), android/skills): Edge-to-edge display and window insets.",
+      "author": {
+        "name": "Android (Google)"
+      },
+      "homepage": "https://github.com/android/skills",
+      "repository": "https://github.com/android/skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "android-testing-setup",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/android/skills.git",
+        "path": "testing/testing-setup"
+      },
+      "description": "External (Android (Google), android/skills): Android test infrastructure setup.",
+      "author": {
+        "name": "Android (Google)"
+      },
+      "homepage": "https://github.com/android/skills",
+      "repository": "https://github.com/android/skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "android-agp-9-upgrade",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/android/skills.git",
+        "path": "build-system/agp/agp-9-upgrade"
+      },
+      "description": "External (Android (Google), android/skills): Upgrade a project to Android Gradle Plugin 9.",
+      "author": {
+        "name": "Android (Google)"
+      },
+      "homepage": "https://github.com/android/skills",
+      "repository": "https://github.com/android/skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "compose-kotlin",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/chrisbanes/skills.git",
+        "path": "skills"
+      },
+      "description": "External (Chris Banes, chrisbanes/skills): Compose animations, component design, state and effects, UI testing; Kotlin coroutines/Flow and API design. Six of the repo's skills, without its workflow skills.",
+      "author": {
+        "name": "Chris Banes"
+      },
+      "homepage": "https://github.com/chrisbanes/skills",
+      "repository": "https://github.com/chrisbanes/skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./compose-animations",
+        "./compose-component-design",
+        "./compose-state-and-effects",
+        "./compose-ui-testing-patterns",
+        "./kotlin-concurrency-and-flow",
+        "./kotlin-api-design"
+      ]
+    },
+    {
+      "name": "kotlin-tooling",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Kotlin/kotlin-agent-skills.git",
+        "path": "skills"
+      },
+      "description": "External (JetBrains, Kotlin/kotlin-agent-skills): Opt-in migrations: Java to Kotlin, KMP CocoaPods to SwiftPM, Kotlin/Native build performance.",
+      "author": {
+        "name": "JetBrains"
+      },
+      "homepage": "https://github.com/Kotlin/kotlin-agent-skills",
+      "repository": "https://github.com/Kotlin/kotlin-agent-skills",
+      "license": "Apache-2.0",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./kotlin-tooling-java-to-kotlin",
+        "./kotlin-tooling-cocoapods-spm-migration",
+        "./kotlin-tooling-native-build-performance"
+      ]
+    },
+    {
+      "name": "swiftui-expert",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/AvdLee/SwiftUI-Agent-Skill.git",
+        "path": "skills/swiftui-expert-skill"
+      },
+      "description": "External (Antoine van der Lee, AvdLee/SwiftUI-Agent-Skill): SwiftUI best practices, state management, modern APIs, and performance.",
+      "author": {
+        "name": "Antoine van der Lee"
+      },
+      "homepage": "https://github.com/AvdLee/SwiftUI-Agent-Skill",
+      "repository": "https://github.com/AvdLee/SwiftUI-Agent-Skill",
+      "license": "MIT",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "swift-concurrency",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill.git",
+        "path": "skills/swift-concurrency"
+      },
+      "description": "External (Antoine van der Lee, AvdLee/Swift-Concurrency-Agent-Skill): async/await, actors, Sendable, Swift 6 migration and data-race fixes.",
+      "author": {
+        "name": "Antoine van der Lee"
+      },
+      "homepage": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill",
+      "repository": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill",
+      "license": "MIT",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "swift-testing",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/AvdLee/Swift-Testing-Agent-Skill.git",
+        "path": "swift-testing-expert"
+      },
+      "description": "External (Antoine van der Lee, AvdLee/Swift-Testing-Agent-Skill): Swift Testing: writing tests, XCTest migration, parameterized tests.",
+      "author": {
+        "name": "Antoine van der Lee"
+      },
+      "homepage": "https://github.com/AvdLee/Swift-Testing-Agent-Skill",
+      "repository": "https://github.com/AvdLee/Swift-Testing-Agent-Skill",
+      "license": "MIT",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    }
+  ]
+}

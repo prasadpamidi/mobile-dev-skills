@@ -1,0 +1,20 @@
+{
+  "extraKnownMarketplaces": {
+    "mobile-dev-skills": {
+      "source": { "source": "github", "repo": "prasadpamidi/mobile-dev-skills" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "mobile-app-design@mobile-dev-skills": true,
+    "mobile-motion@mobile-dev-skills": true,
+    "mobile-ui-polish@mobile-dev-skills": true,
+    "apple-hig@mobile-dev-skills": true,
+    "swiftui-expert@mobile-dev-skills": true,
+    "swift-concurrency@mobile-dev-skills": true,
+    "swift-testing@mobile-dev-skills": true,
+    "android-compose@mobile-dev-skills": true,
+    "android-edge-to-edge@mobile-dev-skills": true,
+    "compose-kotlin@mobile-dev-skills": true
+  }
+}
