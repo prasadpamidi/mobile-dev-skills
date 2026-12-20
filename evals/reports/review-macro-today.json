@@ -5,9 +5,9 @@
  "claudeVersion": "2.1.353",
  "judgeModel": "sonnet",
  "runsPerArm": 3,
- "costUsd": 3.92,
+ "costUsd": 3.91,
  "meanFoundWith": 10.3,
- "meanFoundWithout": 8.0,
+ "meanFoundWithout": 8.3,
  "defects": [
   {
    "id": "d01-comma-parsing",
@@ -55,9 +55,9 @@
    "id": "d04-digit-jitter",
    "label": "Calorie digits shift width",
    "with": [
-    false,
     true,
-    false
+    true,
+    true
    ],
    "without": [
     false,
@@ -80,8 +80,8 @@
    ]
   },
   {
-   "id": "d06-confirmation-never-shows",
-   "label": "\"Added\" confirmation never shows",
+   "id": "d06-confirmation-cleared-early",
+   "label": "Quick-add confirmation cleared early",
    "with": [
     true,
     true,
@@ -154,12 +154,12 @@
    "label": "No empty state for no meals",
    "with": [
     true,
-    true,
-    true
+    false,
+    false
    ],
    "without": [
     false,
-    false,
+    true,
     false
    ]
   }

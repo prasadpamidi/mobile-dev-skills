@@ -2,110 +2,115 @@
 name: mobile-app-design
 license: MIT
 description: >-
-  Design, implement, redesign, or review native mobile app screens and flows for iOS and Android,
-  including SwiftUI, UIKit, Jetpack Compose, and React Native. Use when a mobile interface feels
-  generic, when adapting an existing app, or when a task needs platform-aware interaction design,
-  responsive layouts, accessibility, and polished implementation. Not for web-only marketing pages.
+  Design, redesign, or review the look and structure of native mobile screens and flows (SwiftUI,
+  UIKit, Jetpack Compose, React Native): layout, hierarchy, typography, color, states, and platform
+  behavior. Use when a screen looks generic, plain, default, unfinished, or AI-generated; when asked
+  to make it look polished, native, modern, or good; for a new screen or flow; or for a whole-screen
+  design review. Not for web-only pages. For detail fixes on a screen whose design already works,
+  use mobile-ui-polish.
 ---
 
 # Mobile App Design
 
-Create mobile interfaces that feel specific to the product and at home on their platform. Replace
-generic decoration with decisions grounded in the product's real content, workflows, and constraints.
-Preserve useful upstream Taste Skill principles: begin with the subject, choose a clear design
-direction, avoid interchangeable layouts, and review the rendered result. Apply them in a mobile
-context; do not import web-only rules or rigid visual prohibitions.
+A capable model already produces a tidy default: grey grouped background, white cards, a progress
+ring, system blue, a list. That is the floor, not the goal. This skill exists to get past it: one
+clear idea per screen, a hierarchy you can read in a second, and a result you have checked as it
+renders, not as you imagined it.
 
 ## Workflow
 
-### 1. Understand the product and existing app
+### 1. Look, then name the job
 
-Identify the primary user, their most important task, the app's platform(s), framework, existing
-design system, navigation structure, real content and data, and any required behavior. Inspect the
-existing screen or code before redesigning. Keep working routes, state, and interaction behavior
-unless the request changes them. When a brief is incomplete, make a reasonable assumption and state
-it briefly; ask only if a missing detail blocks useful work.
+Render the current screen first (Simulator/emulator screenshot, Xcode or Compose preview, snapshot
+test). If you cannot render, say so and reason from the code with the width math in step 5.
 
-Write a short product inventory: specific terminology, real user goals, objects or data unique to this
-product, constraints, and the moments where a person uses the app. From it, choose one visual or
-interaction idea that belongs to this product. Apply the idea to hierarchy, content, or behavior, not
-as a decorative motif. If the same idea would fit every competing app, make it more specific.
+Write two lines before changing anything:
 
-### 2. Choose a direction and platform behavior
+- **Job:** the one question a person opens this screen to answer, in their words.
+- **Idea:** one design decision that answers that job for *this* product and would look wrong in a
+  competitor's app. Encode it in hierarchy, data, or behavior, not decoration. "A ring with the
+  number inside" is not an idea; it is the
+  default for any progress screen.
 
-Use the product's character and existing design system to choose type, color, density, geometry,
-imagery, and motion. Reuse established tokens and components when present. For new work, state a
-one-sentence direction before building; offer a small number of meaningfully different options only
-when the user asks to explore.
+Keep existing routes, state, behavior, and public API unless asked. Reuse the project's design
+system and tokens when it has one; when the screen is stock defaults, you are choosing the system.
 
-Treat iOS and Android as related products with shared intent and distinct platform behavior. Follow
-the conventions of the target platform for navigation, system bars, menus, dialogs, back behavior,
-selection, and feedback. Avoid putting a web page inside a phone frame or copying platform chrome
-across systems without a reason. For cross-platform apps, share brand, content, and task structure;
-adapt interaction details to each platform where users expect them.
+### 2. Build the hierarchy around one hero
 
-### 3. Design the whole task, not only the happy-path screenshot
+- **One hero per screen.** The answer to the job is the largest, heaviest element. Everything else
+  is visibly secondary. If two things compete, demote one.
+- **Say each fact once.** Do not show the same value twice in two forms (a number and a percentage
+  of it, a total in the header and again in the section). Pick the form that answers the job.
+- **Numbers read as numbers.** Value large with tabular digits, unit smaller and lighter beside it,
+  a short label above. Format with the locale's formatters.
+- **Three text levels, not six.** Title, body, secondary. Section headers are real headers (bold,
+  primary color); grey, small headers make a screen read as a settings page.
+- **Group by meaning, not by habit.** Cards separate things a person treats as separate. Do not
+  wrap every section in its own card and never nest cards in cards; a list can sit on the
+  background with dividers.
 
-For each screen, define its purpose, primary action, content hierarchy, navigation context, and what
-changes after interaction. Design relevant loading, empty, error, disabled, success, permission,
-offline, and destructive-confirmation states. Use real or clearly marked representative content;
-never invent testimonials, metrics, or user data as proof.
+### 3. Make it this product's, not a template
 
-Make the primary task easy to reach and understand. Keep frequent actions in comfortable thumb
-reach where appropriate, without making a fixed bottom action obscure content or the keyboard. Ensure
-controls communicate their role and state. Use motion and haptics only when they clarify a result,
-relationship, or spatial change; honor reduced-motion settings and provide non-haptic feedback.
+Pick, and state, each of these:
 
-### 4. Adapt to people and device contexts
+- **Accent:** one color drawn from the product's content or brand, used for the hero and primary
+  actions only. Not system blue by default, not on every icon.
+- **Type:** the platform face, with one deliberate move: a rounded or condensed display weight for
+  the hero number, or a tighter large title. One move, applied consistently.
+- **Density:** generous for glanceable screens, compact for lists people scan.
+- **Signature:** one element that carries the idea from step 1 (a timeline instead of a list, a
+  map instead of a list of places, a header that changes with the time of day, a card that changes with progress). If you removed it
+  and nothing were lost, it is decoration; cut it.
 
-Respect system safe areas, status/navigation bars, cutouts, home indicators, and edge-to-edge
-behavior. Adapt to available window size, orientation, fold posture, split-screen, and tablets when
-the product supports them. Use reflow, additional panes, or navigation changes where they improve the
-task; do not merely stretch a phone layout across a large display.
+Then run the template test: list the screen's elements. If the list would describe most apps in
+the category, push the signature or the hierarchy further before polishing anything.
 
-Support large text and font scaling, localization and right-to-left layout, sufficient contrast,
-screen readers, keyboard and switch access where relevant, and accessible names and focus order.
-Prefer flexible content and constraints over fixed heights. Make touch targets comfortably usable
-and avoid relying on color, position, or gesture alone to convey meaning. Read
-[`references/platform-decisions.md`](references/platform-decisions.md) for platform-specific choices
-and framework examples.
+### 4. Design every state the job has
 
-### 5. Implement with the project's stack
+Empty, loading, partial, over the limit or goal, error, offline, and just-acted (the moment after
+a tap: what confirms it, where, for how long). Show feedback where the action happened, not in a
+distant banner. Use motion only for changes of place or state, and honor Reduce Motion.
 
-Use the existing framework, architecture, components, and dependencies. For SwiftUI, prefer native
-navigation and system controls where they fit; for UIKit, use the platform's semantic controls and
-layout guides. For Compose, use Material components and window-aware adaptive layouts as appropriate.
-For React Native, use platform-aware components and insets rather than assuming identical system
-behavior. Keep screen composition, state, and reusable components coherent with the repository.
+### 5. Fit the real width before you ship it
 
-Implement enough real interaction to make the design credible: working controls, state changes,
-validation, and navigation appropriate to the task. Do not replace functional flows with static mock
-screens. Do not add dependencies when the existing stack can deliver the result.
+Agents misjudge width most. At a 390 pt phone width with 16 pt margins, about 358 pt is usable:
+roughly 40 characters of body text per line, fewer at larger Dynamic Type sizes.
 
-### 6. Review the rendered experience
+- A row of chips, tabs, or buttons must either fit at the default text size, wrap to a second row,
+  or scroll with an obvious cue. Never clip a label at the screen edge by accident.
+- Secondary lines stay on one line; if `time · detail · detail` wraps, cut a detail.
+- Test the longest real value, a 4-digit number, and the largest accessibility text size.
+- Touch targets at least 44 pt (iOS) / 48 dp (Android), even when the visual is smaller.
 
-Run the app or preview the relevant screen when tools and environment allow. Inspect at least one
-compact phone size and a larger text setting; also inspect a larger window or second platform when
-the scope includes them. Look for clipped content, awkward wrapping, unsafe-area collisions,
-keyboard overlap, cramped tap targets, inconsistent spacing, missing states, and controls that do
-not behave as shown. Fix the highest-impact issues, then summarize what changed and what you could
-not inspect. For a review-only request, report concrete findings with screen/state and impact.
+### 6. Check the render, then fix the top three
 
-Use [`references/review-checklist.md`](references/review-checklist.md) for a compact final pass.
-Use [`examples/screen-direction.md`](examples/screen-direction.md) as a short example of turning a
-brief into mobile-specific design decisions.
+Build and look at a screenshot at phone size. If you cannot render, say so in the summary and list
+what you could not check. Then, in order:
 
-## Scope and judgment
+1. **One-second test:** what do you see first? It must be the hero.
+2. **Edges:** anything clipped, wrapped, or colliding with safe areas or the keyboard.
+3. **Repeats:** any value shown twice; any section that is a card for no reason.
+4. **Text as rendered:** plurals, units, dates, truncation. Localization APIs such as SwiftUI's
+   automatic grammar agreement depend on the app's setup and can silently fall back.
+5. **Template test** from step 3, again.
 
-This skill guides design and implementation choices; it does not require a particular style. Keep a
-brand's distinctive language, use platform conventions as defaults rather than inflexible laws, and
-explain intentional exceptions. Prefer clear, durable, accessible interfaces over novelty that makes
-the task harder.
+Fix the three highest-impact problems, re-check, then summarize: the job, the idea, what changed,
+and what you could not verify. For a review-only request, report findings in that order with the
+screen and state each one appears in.
+
+## Platform defaults
+
+Treat iOS and Android as siblings: shared content and intent, native navigation, system bars,
+sheets, menus, back behavior, and feedback on each. Respect safe areas, edge-to-edge, cutouts, large
+windows, and foldables where the product supports them; reflow rather than stretch. Read
+[`references/platform-decisions.md`](references/platform-decisions.md) for platform choices and
+framework examples, and [`references/review-checklist.md`](references/review-checklist.md) for a
+compact final pass. [`examples/screen-direction.md`](examples/screen-direction.md) shows a brief
+turned into a job, an idea, and decisions.
 
 ## Companion skills
 
 When the `apple-hig` skill is installed (Apple Human Interface Guidelines, from
-<https://github.com/justinwetch/HIGAgentSkills>), use it for exact Apple component specs,
-measurements, and platform conventions instead of recalling them; this skill decides the direction,
-`apple-hig` supplies the platform facts. Use `mobile-motion` for animation and `mobile-ui-polish`
-for a detail-level pass. If a companion is not installed, continue without it.
+<https://github.com/justinwetch/HIGAgentSkills>), use it for exact Apple component specs and
+measurements instead of recalling them. Use `mobile-motion` for animation and `mobile-ui-polish`
+for a detail pass once the design works. If a companion is not installed, continue without it.

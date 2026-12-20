@@ -23,6 +23,9 @@ struct QuickAddBar: View {
     private func add(_ item: QuickItem) {
         log.add(item)
         withAnimation { confirmation = "Added \(item.name)" }
-        withAnimation(.easeOut.delay(1.5)) { confirmation = nil }
+        Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            withAnimation { confirmation = nil }
+        }
     }
 }
