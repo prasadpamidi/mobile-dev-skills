@@ -1,4 +1,4 @@
-# Mobile Dev Skills
+# Mobile Dev Skills: Agent Skills for SwiftUI, Jetpack Compose, iOS and Android
 
 **Make Claude Code, Codex, and Gemini build native iOS and Android apps that feel finished, not
 generated.** Focused Agent Skills for SwiftUI and Jetpack Compose: motion that reads as intentional,
@@ -13,9 +13,18 @@ Antoine van der Lee, loaded lean so they do not flood your context.
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-F05138?logo=swift&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?logo=jetpackcompose&logoColor=white)
 
+<img src="docs/redesign-3runs.jpg" width="800" alt="Six screenshots of the same calorie-tracker screen redesigned by an agent. Top row, without skills: three similar layouts with a ring around 760 kcal left, two with the Banana quick-add chip cut off at the screen edge. Bottom row, with the mobile-app-design skill: a large 760 kcal left figure, a segmented bar with one segment per meal, visible protein, carbs and fat bars, and quick-add items that fit.">
+
+Same redesign prompt, three runs each, screenshots from the iOS Simulator. Top row: the agent
+alone. Bottom row: with `mobile-app-design`. With the skill, every run leads with one large number,
+shows progress per meal, keeps macros visible, and fits the quick-add row on screen; without it,
+every run falls back to a ring and two of three clip the last chip.
+
+<img src="docs/eval-scorecard.gif" width="800" alt="Eval scorecard: the same SwiftUI review prompt run three times with and three times without the skills. With the skills the agent found 10.3 of 11 planted bugs on average; without, 8.3. The skills added the card that snaps open and calorie digits that shift width.">
+
 ```text
 /plugin marketplace add prasadpamidi/mobile-dev-skills
-/plugin install mobile-motion@mobile-dev-skills
+/plugin install mobile-app-design@mobile-dev-skills
 ```
 
 Codex: `codex plugin marketplace add prasadpamidi/mobile-dev-skills` · Gemini CLI:
@@ -24,6 +33,9 @@ Codex: `codex plugin marketplace add prasadpamidi/mobile-dev-skills` · Gemini C
 
 ### Why these skills
 
+- **They are measured, not just claimed.** On a SwiftUI screen with 11 planted bugs, the same review
+  prompt found 10.3 bugs on average with the skills and 8.3 without (3 runs each,
+  [results](evals/reports/review-macro-today.json), [how it works](#evals)).
 - **They catch real bugs, not just style.** Run against a real fitness app, the motion and polish
   reviews found a decimal-comma bug that logs 10x calories, macro bars that break in every
   non-English locale, an error nudge that never renders, and a progress fill that freezes at 55%.
@@ -167,6 +179,30 @@ Clone this repository, then run:
 
 ```sh
 npx skills add https://github.com/prasadpamidi/mobile-dev-skills --skill mobile-motion
+```
+
+## Evals
+
+Each claim above comes from `claude plugin eval`, which runs every case with the plugin and again
+without it, then reports the difference.
+
+- **Trigger tests** (`evals/motion-*`, `polish-*`, `design-*`, `negative-*`): each skill fires on
+  everyday wording and stays quiet on unrelated Swift and Gradle work.
+- **Review quality** (`evals/review-macro-today`): an agent reviews
+  [`fixtures/macro-today`](fixtures/macro-today), a small SwiftUI screen with 11 planted bugs. One
+  grader per bug checks the review. The [answer key](fixtures/macro-today.answer-key.md) is never
+  copied into the agent's workspace.
+- **Fixes** (`evals/fix-macro-today`): the agent fixes the screen; graders read the edited files.
+  Both arms currently pass every check, so this case does not yet separate them.
+- **Redesign** (`evals/redesign-macro-today`): the agent redesigns the same screen and must build
+  it. Graders check that it changed and which skill fired; the comparison above is judged from
+  Simulator screenshots, not yet by an automated image grader.
+
+Run them yourself (needs `claude` signed in on the command line; the review pass costs about $1.50
+with the default judge):
+
+```bash
+claude plugin eval . --scaffold --allow-tools Edit Write --no-publish --max-cost-usd 10
 ```
 
 ## Add a skill

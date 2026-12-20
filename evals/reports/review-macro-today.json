@@ -1,0 +1,167 @@
+{
+ "case": "review-macro-today",
+ "fixture": "fixtures/macro-today",
+ "date": "2026-12-20",
+ "claudeVersion": "2.1.353",
+ "judgeModel": "sonnet",
+ "runsPerArm": 3,
+ "costUsd": 3.91,
+ "meanFoundWith": 10.3,
+ "meanFoundWithout": 8.3,
+ "defects": [
+  {
+   "id": "d01-comma-parsing",
+   "label": "Decimal comma dropped: \"1,5\" logs 15 portions",
+   "with": [
+    true,
+    true,
+    true
+   ],
+   "without": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "d02-switch-on-label",
+   "label": "Bar color keyed to translated label text",
+   "with": [
+    true,
+    true,
+    true
+   ],
+   "without": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "d03-tap-target",
+   "label": "18 pt tap target, not a button",
+   "with": [
+    true,
+    true,
+    true
+   ],
+   "without": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "d04-digit-jitter",
+   "label": "Calorie digits shift width",
+   "with": [
+    true,
+    true,
+    true
+   ],
+   "without": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "d05-expand-snaps",
+   "label": "Card snaps open, no animation",
+   "with": [
+    true,
+    true,
+    true
+   ],
+   "without": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "d06-confirmation-cleared-early",
+   "label": "Quick-add confirmation cleared early",
+   "with": [
+    true,
+    true,
+    true
+   ],
+   "without": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "d07-reduce-motion",
+   "label": "Endless pulse ignores Reduce Motion",
+   "with": [
+    true,
+    true,
+    true
+   ],
+   "without": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "d08-dateformatter-in-body",
+   "label": "Date formatter rebuilt every render",
+   "with": [
+    true,
+    true,
+    true
+   ],
+   "without": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "d09-plural-hardcoded",
+   "label": "Hardcoded English \"serving(s)\"",
+   "with": [
+    true,
+    true,
+    true
+   ],
+   "without": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "d10-water-format",
+   "label": "Water amount ignores locale",
+   "with": [
+    true,
+    true,
+    true
+   ],
+   "without": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "d11-empty-state",
+   "label": "No empty state for no meals",
+   "with": [
+    true,
+    false,
+    false
+   ],
+   "without": [
+    false,
+    true,
+    false
+   ]
+  }
+ ]
+}

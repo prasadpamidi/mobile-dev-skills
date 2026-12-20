@@ -1,5 +1,6 @@
 ---
 name: mobile-motion
+license: MIT
 description: >-
   Choose, implement, and review UI motion in native mobile apps (SwiftUI and Jetpack Compose):
   state changes, enter/exit, value updates, feedback, loading, gestures, and reordering. Uses a

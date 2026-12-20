@@ -1,12 +1,13 @@
 ---
 name: mobile-ui-polish
+license: MIT
 description: >-
-  Polish and review the details of native mobile UI (SwiftUI, UIKit, Jetpack Compose) so it feels
-  deliberate rather than generic: states, feedback, touch, typography, numbers, corners, edges,
-  icons, alignment, and motion choices. Use when a screen "feels off", looks AI-generated or
-  templated, jumps between states, responds awkwardly to taps, or needs a quick or full polish
-  review before shipping. For whole-screen direction use mobile-app-design; for building animations
-  use mobile-motion.
+  Detail pass on native mobile UI (SwiftUI, UIKit, Jetpack Compose) whose layout already works:
+  states, feedback, touch targets, numbers and formatting, locale, typography details, corners,
+  edges, icons, alignment. Use when a screen "feels off" in the details, jumps between states,
+  responds awkwardly to taps, or needs a pre-ship detail review. If the screen looks plain,
+  default, or generic as a whole, or the ask is to make it look good, use mobile-app-design first;
+  for building animations use mobile-motion.
 ---
 
 # Mobile UI Polish
@@ -21,7 +22,7 @@ make it.
 
 ## Posture
 
-- **Respect what exists.** Keep the product's identity, design system, tokens, and conventions.
+- **Respect what exists, when something exists.** Keep the product's identity, design system, tokens, and conventions.
   Compare against a nearby screen that already feels right and reuse its components. A different
   taste is not a reason to change a consistent app.
 - **Look before you add.** Before suggesting a new style or helper, search the whole repo,
@@ -36,6 +37,10 @@ make it.
 
 ## Workflow
 
+0. **See the screen, then triage.** Run it and take a screenshot, or render a preview, before
+   reading code; say so if you cannot. If the screen is mostly stock defaults with no visual
+   direction (plain list, default-blue buttons, no hierarchy), that is the biggest problem: say
+   so first and use `mobile-app-design` for the layout before spending effort on details.
 1. **Find the moment.** Reproduce what feels wrong: tap twice fast, rotate, switch to dark mode,
    turn on the largest Dynamic Type / font scale, use a long name, add a digit to a number, go
    offline. A detail is worth fixing when you can point at what someone sees or feels.
@@ -46,7 +51,12 @@ make it.
    parsing that ignores the locale's decimal separator, values truncated instead of rounded,
    colors or limits chosen by switching on display text that gets localized, a field and a
    stepper that update the same value and drift apart, hardcoded English next to localized
-   strings. Read the handlers and formatters, not only the view tree.
+   strings. Read the handlers and formatters, not only the view tree. Then check every number,
+   unit, date, and plural on the screen against a non-English locale: `String(format:)`, string
+   interpolation of a `Double`, a fixed date or time pattern, and hand-built plurals like
+   "item(s)" all ignore it. Use the platform formatters (`.formatted()`, `Measurement`,
+   `Text(_:format:)`; `NumberFormatter`/`DateFormat` with the user's locale on Android). A
+   finding that a format is wrong should name the locale effect, not only rounding.
 4. **Match the symptom** to a section of `references/details.md` and apply its fix in the
    project's own framework and tokens.
 5. **Verify at real speed.** Watch at normal speed first; then use slow animations (Simulator

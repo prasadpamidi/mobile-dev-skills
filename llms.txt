@@ -1,0 +1,23 @@
+# Mobile Dev Skills
+
+> Agent Skills (SKILL.md) for building native iOS and Android apps with AI coding agents: SwiftUI and Jetpack Compose motion, UI polish, and mobile app design, plus a curated marketplace of Swift, SwiftUI, Swift Concurrency, Swift Testing, Jetpack Compose, Kotlin, and Apple HIG skills. Works with Claude Code (plugin marketplace), OpenAI Codex, and Gemini CLI.
+
+Install in Claude Code: `/plugin marketplace add prasadpamidi/mobile-dev-skills`, then `/plugin install <skill>@mobile-dev-skills`. Other agents: `npx skills add prasadpamidi/mobile-dev-skills --skill <skill>` or `./install.sh`.
+
+## Skills
+
+- [mobile-motion](skills/mobile-motion/SKILL.md): pick and build SwiftUI and Compose animations by intent, with shared motion tokens, springs, Reduce Motion, and haptics; audit existing motion.
+- [mobile-ui-polish](skills/mobile-ui-polish/SKILL.md): polish and review native screens: states, touch targets, typography, tabular digits, locale-aware numbers, corners, edges.
+- [mobile-app-design](skills/mobile-app-design/SKILL.md): design, implement, redesign, and review mobile screens and flows with native platform behavior.
+- [dev-disk-cleanup](skills/dev-disk-cleanup/SKILL.md): reclaim disk space on a macOS mobile-dev machine (DerivedData, simulators, worktrees, caches).
+
+## Evidence
+
+- [Eval results](evals/reports/review-macro-today.json): SwiftUI review with 11 planted bugs; 10.3 found with the skills vs 8.3 without (3 runs each).
+- [Redesign comparison](docs/redesign-3runs.jpg): same redesign prompt, 3 runs each; with mobile-app-design every run leads with one number, shows per-meal progress, and fits the quick-add row (Simulator screenshots, judged by eye).
+- [Evals](evals/): trigger tests and quality cases for `claude plugin eval`.
+
+## Setup for app repos
+
+- [App-repo template](templates/app-repo/): project settings, an AGENTS.md task-to-skill table, and path-scoped rules so agents invoke the right skill.
+- [Marketplace](.claude-plugin/marketplace.json): first-party skills and curated external skills (AvdLee SwiftUI, Swift Concurrency, Swift Testing; Google Android skills; Chris Banes Compose; JetBrains Kotlin; Apple HIG).
