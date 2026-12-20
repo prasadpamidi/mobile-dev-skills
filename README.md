@@ -20,6 +20,7 @@ reusable workflow of its own.
 | Area | Skill | What it helps with | Install name |
 | --- | --- | --- | --- |
 | Design | [Mobile App Design](skills/mobile-app-design/SKILL.md) | Design, implement, redesign, and review mobile screens and flows with native platform behavior in mind. | `mobile-app-design` |
+| Design | [Mobile Motion](skills/mobile-motion/SKILL.md) | Pick and build SwiftUI and Compose animations by intent, with shared motion tokens, Reduce Motion, and haptics; audit existing motion. | `mobile-motion` |
 | Maintenance | [Dev Disk Cleanup](skills/dev-disk-cleanup/SKILL.md) | Reclaim disk space on a macOS dev machine: merged worktrees, DerivedData, temp builds, simulators, and caches, with a confirmation before each deletion. | `dev-disk-cleanup` |
 
 `mobile-app-design` is the first focused listing, not the name or full scope of the marketplace.
