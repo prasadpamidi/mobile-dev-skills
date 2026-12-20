@@ -21,6 +21,7 @@ reusable workflow of its own.
 | --- | --- | --- | --- |
 | Design | [Mobile App Design](skills/mobile-app-design/SKILL.md) | Design, implement, redesign, and review mobile screens and flows with native platform behavior in mind. | `mobile-app-design` |
 | Design | [Mobile Motion](skills/mobile-motion/SKILL.md) | Pick and build SwiftUI and Compose animations by intent, with shared motion tokens, Reduce Motion, and haptics; audit existing motion. | `mobile-motion` |
+| Design | [Mobile UI Polish](skills/mobile-ui-polish/SKILL.md) | Polish and review the details of native screens (states, touch, type, numbers, corners, edges, icons) so they feel deliberate, not generic. | `mobile-ui-polish` |
 | Maintenance | [Dev Disk Cleanup](skills/dev-disk-cleanup/SKILL.md) | Reclaim disk space on a macOS dev machine: merged worktrees, DerivedData, temp builds, simulators, and caches, with a confirmation before each deletion. | `dev-disk-cleanup` |
 
 `mobile-app-design` is the first focused listing, not the name or full scope of the marketplace.
@@ -61,7 +62,9 @@ npx skills add https://github.com/prasadpamidi/mobile-dev-skills --skill mobile-
 
 Each skill carries its own attribution and license information. Check the skill's directory before
 redistributing or combining its contents. The first skill adapts selected principles from
-[Taste Skill by Leonxlnx](https://github.com/Leonxlnx/taste-skill) and includes its MIT notice.
+[Taste Skill by Leonxlnx](https://github.com/Leonxlnx/taste-skill) and includes its MIT notice. `mobile-ui-polish` adapts principles from Taste Skill,
+[Jakub Krehel](https://github.com/jakubkrehel/make-interfaces-feel-better), and
+[Emil Kowalski](https://github.com/emilkowalski/skills), with all three MIT notices in its `LICENSE`.
 
 ## Maintainers
 
