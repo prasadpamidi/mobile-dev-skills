@@ -28,26 +28,67 @@ reusable workflow of its own.
 Add more installable skills under `skills/<skill-name>/SKILL.md`. The installer lists available
 skills and lets people choose one by name or from a menu.
 
-## Install one skill
+## Install and update
 
-Clone or download this repository, then run:
+Each skill is a plain `SKILL.md` folder, so it works in Claude Code, Codex, and Gemini CLI. Pick
+the path for your tool. Plugin and extension installs update through that tool; the installer
+script updates with `git pull` + `--update`.
 
-```sh
-./install.sh --skill mobile-app-design --target both --scope user
+### Claude Code (plugin marketplace)
+
+```text
+/plugin marketplace add prasadpamidi/mobile-dev-skills
+/plugin install mobile-motion@mobile-dev-skills
 ```
 
-If `--skill` is omitted, the installer displays a numbered list so you can choose. Use `--target
-codex` or `--target claude` to install for one agent. Use `--scope project` to install into the
-current project. Existing skills are left alone unless you pass `--force`.
+Each skill is its own plugin, so install only the ones you want. Update with
+`/plugin marketplace update mobile-dev-skills`, or turn on auto-update for the marketplace in `/plugin`.
 
-Codex locations: `~/.agents/skills/` (user) and `.agents/skills/` (project). Claude Code locations:
-`~/.claude/skills/` (user) and `.claude/skills/` (project).
-
-You can also install a selected skill with the Skills CLI, which discovers skills in this repo's
-`skills/` directory:
+### Codex (plugin marketplace)
 
 ```sh
-npx skills add https://github.com/prasadpamidi/mobile-dev-skills --skill mobile-app-design
+codex plugin marketplace add prasadpamidi/mobile-dev-skills
+```
+
+Then run `codex`, open `/plugins`, and install `mobile-dev-skills` (all skills in one plugin).
+Refresh with `codex plugin marketplace upgrade mobile-dev-skills`.
+
+### Gemini CLI (extension)
+
+```sh
+gemini extensions install https://github.com/prasadpamidi/mobile-dev-skills
+```
+
+This installs all skills. Update with `gemini extensions update mobile-dev-skills`. For a single
+skill: `gemini skills install https://github.com/prasadpamidi/mobile-dev-skills --path skills/mobile-motion`.
+
+### Any agent (install script)
+
+Clone this repository, then run:
+
+```sh
+./install.sh --skill mobile-motion
+```
+
+- `--target agents` installs to `~/.agents/skills/`, which Codex and Gemini CLI both read
+  (`codex` and `gemini` are aliases). `--target claude` installs to `~/.claude/skills/`. The
+  default, `all`, does both.
+- `--scope project` installs into the current project's `.agents/skills/` / `.claude/skills/`.
+- Omit `--skill` for a numbered picker. An existing copy is left alone unless you pass `--force`,
+  which replaces it cleanly (files removed upstream are removed too).
+- To update everything you installed this way:
+
+  ```sh
+  git pull && ./install.sh --update
+  ```
+
+  Copies installed before `--update` existed are skipped with a note; reinstall each once with
+  `--force`.
+
+### Skills CLI
+
+```sh
+npx skills add https://github.com/prasadpamidi/mobile-dev-skills --skill mobile-motion
 ```
 
 ## Add a skill
@@ -57,6 +98,9 @@ npx skills add https://github.com/prasadpamidi/mobile-dev-skills --skill mobile-
 3. Add the skill to the table above and keep its attribution and license with the skill.
 4. Confirm the root installer can discover it; do not rename its `name` field separately from its
    install name.
+5. Add a plugin entry for it in `.claude-plugin/marketplace.json` and run `claude plugin validate .`.
+6. On every release, bump `version` in `.claude-plugin/marketplace.json` (changed skills),
+   `plugin.json`, and `gemini-extension.json` so plugin and extension updates pick it up.
 
 ## Licensing and attribution
 
