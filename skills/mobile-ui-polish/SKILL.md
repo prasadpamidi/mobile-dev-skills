@@ -24,6 +24,11 @@ make it.
 - **Respect what exists.** Keep the product's identity, design system, tokens, and conventions.
   Compare against a nearby screen that already feels right and reuse its components. A different
   taste is not a reason to change a consistent app.
+- **Look before you add.** Before suggesting a new style or helper, search the whole repo,
+  including design-system packages and modules, for what already exists: press/button styles,
+  hit-target modifiers, haptic managers, number and unit formatters, spacing and radius tokens.
+  Fixes should use those by name. Propose a new shared piece only when none exists, and say you
+  looked.
 - **Biggest problem first.** Name the one thing that most hurts the screen before listing details.
 - **Smallest fix.** Change the fewest lines that resolve the issue, then check it again.
 - **The device is the truth.** Simulator and previews hide haptics, touch latency, real scrolling,
@@ -37,9 +42,14 @@ make it.
 2. **Follow the action through every state.** Idle, pressed, released, cancelled (finger dragged
    off), disabled, loading, empty, error, success. A control that works in one state and not
    another is the most common polish bug.
-3. **Match the symptom** to a section of `references/details.md` and apply its fix in the
+3. **Read the logic behind what is shown.** Many "looks wrong" bugs are code bugs: number
+   parsing that ignores the locale's decimal separator, values truncated instead of rounded,
+   colors or limits chosen by switching on display text that gets localized, a field and a
+   stepper that update the same value and drift apart, hardcoded English next to localized
+   strings. Read the handlers and formatters, not only the view tree.
+4. **Match the symptom** to a section of `references/details.md` and apply its fix in the
    project's own framework and tokens.
-4. **Verify at real speed.** Watch at normal speed first; then use slow animations (Simulator
+5. **Verify at real speed.** Watch at normal speed first; then use slow animations (Simulator
    Debug ▸ Slow Animations, Android animator scale 5x) to find the frame that jumps. Check Reduce
    Motion, dark mode, and the largest text size.
 
@@ -115,4 +125,7 @@ table, one row per finding, with `path:line` evidence:
 
 - `references/details.md` — symptom → fix catalog with SwiftUI and Compose snippets.
 - For motion values and recipes, use the `mobile-motion` skill if installed.
+- For exact Apple specs (control sizes, spacing, component behavior), check the `apple-hig` skill if
+  installed (<https://github.com/justinwetch/HIGAgentSkills>) rather than recalling values; cite
+  the guideline in the Why column.
 - Attribution for adapted principles: `ATTRIBUTION.md`.

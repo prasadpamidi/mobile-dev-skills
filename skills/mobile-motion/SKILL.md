@@ -54,6 +54,14 @@ Never type a raw duration, curve, or spring into a view. Use the tokens in
 Kotlin). If the project already has motion constants, use those and map to the closest intent;
 do not add a second set.
 
+**Look before you add.** Motion constants often live outside the app target: a design-system
+package or module (SwiftPM, Gradle `core/designsystem`), a theme object, or a shared
+`ButtonStyle` / `Indication`. Search the whole repo, including package sources and resolved
+dependency checkouts, for names like `Motion`, `Animation`, `Duration`, `Easing`, `Spring`,
+`Presets`, `Tokens`, and existing press or button styles. Name what you found (or that you looked
+and found none) before proposing anything new. Existing tokens with no springs: extend that set,
+do not create a parallel one.
+
 Rules of thumb the tokens encode:
 
 - Anything a finger touches or interrupts uses a **spring**, not a timed curve.
@@ -99,7 +107,23 @@ When asked to review or tidy an app's motion:
    - implicit `.animation(_:)` without `value:` (animates unrelated changes),
    - timed curves on gesture-driven or interruptible motion (should be springs),
    - missing or excessive haptics.
-3. Report only; change code after the user picks which items to fix. Values whose intent matches
+3. Read the code for motion bugs, not only rule breaks. These need reading the logic, and a
+   rules scan misses them:
+   - **Same-pass writes:** a state set and reset in one synchronous pass (two `withAnimation`
+     blocks, `.delay()` on the second) renders only the final value, so the animation never
+     shows. Use `withAnimation(_:completionCriteria:_:completion:)`, `keyframeAnimator`, or a
+     coroutine with `animateTo` calls in sequence.
+   - **Loop seams:** for every repeating animation, compute the value at phase 0 and phase 1. If
+     they differ, it jumps on each restart.
+   - **Wrong key:** an `.animation(_, value:)` keyed to a different value than the one the view
+     branches on, or one broad implicit animation that drives several unrelated moves.
+   - **Start state:** `animate*AsState` and views inserted with their final value do not animate
+     on first appearance; inserted-at-target content pops in.
+   - **Heavy work during motion:** disk reads, image decoding, or formatting in `body` /
+     composition that reruns on every animated frame or keystroke.
+   - **Conditional surfaces:** an `if` that adds or removes a view mid-gesture or mid-spring
+     (a fill that pops in on the first drag pixel, vanishes during spring undershoot).
+4. Report only; change code after the user picks which items to fix. Values whose intent matches
    no token stay as they are, listed as "no matching intent".
 
 ## References
