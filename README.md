@@ -13,6 +13,8 @@ Antoine van der Lee, loaded lean so they do not flood your context.
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-F05138?logo=swift&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?logo=jetpackcompose&logoColor=white)
 
+<img src="docs/demo-motion.svg" width="760" alt="Before: a SwiftUI card snaps open with no animation. With mobile-motion: it springs open, its chevron turns, and the details rise in after the card.">
+
 ```text
 /plugin marketplace add prasadpamidi/mobile-dev-skills
 /plugin install mobile-motion@mobile-dev-skills

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101114"/><stop offset="1" stop-color="#1c1d24"/></linearGradient>
+  </defs>
+  <style>text{font-family:"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif}</style>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <text x="80" y="150" fill="#8e8e93" font-size="30" font-weight="500" letter-spacing="1">mobile-dev-skills</text>
+  <text x="80" y="250" fill="#ffffff" font-size="68" font-weight="700">Native apps that feel</text>
+  <text x="80" y="335" fill="#ffffff" font-size="68" font-weight="700">finished, <tspan fill="#ff9f0a">not generated.</tspan></text>
+  <text x="80" y="410" fill="#c7c7cc" font-size="30">Agent skills for SwiftUI and Jetpack Compose: motion, UI polish, design.</text>
+  <g font-size="24" font-weight="600">
+    <rect x="80" y="470" width="170" height="52" rx="26" fill="#2c2c2e"/><text x="165" y="504" fill="#fff" text-anchor="middle">Claude Code</text>
+    <rect x="266" y="470" width="110" height="52" rx="26" fill="#2c2c2e"/><text x="321" y="504" fill="#fff" text-anchor="middle">Codex</text>
+    <rect x="392" y="470" width="160" height="52" rx="26" fill="#2c2c2e"/><text x="472" y="504" fill="#fff" text-anchor="middle">Gemini CLI</text>
+    <rect x="568" y="470" width="130" height="52" rx="26" fill="#2c2c2e"/><text x="633" y="504" fill="#fff" text-anchor="middle">SwiftUI</text>
+    <rect x="714" y="470" width="130" height="52" rx="26" fill="#2c2c2e"/><text x="779" y="504" fill="#fff" text-anchor="middle">Compose</text>
+  </g>
+  <!-- card motif -->
+  <g transform="translate(930,150)">
+    <rect width="270" height="96" rx="22" fill="#2c2c2e" opacity="0.45"/>
+    <rect y="22" width="270" height="200" rx="22" fill="#2c2c2e"/>
+    <rect x="24" y="50" width="110" height="16" rx="8" fill="#ffffff"/>
+    <rect x="24" y="78" width="70" height="12" rx="6" fill="#636366"/>
+    <rect x="24" y="120" width="60" height="30" rx="8" fill="#ff9f0a"/>
+    <rect x="110" y="120" width="110" height="30" rx="8" fill="#48484a"/>
+    <rect x="24" y="172" width="180" height="12" rx="6" fill="#636366"/>
+  </g>
+</svg>
