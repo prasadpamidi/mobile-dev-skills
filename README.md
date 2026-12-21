@@ -61,9 +61,9 @@ reusable workflow of its own.
 
 | Area | Skill | What it helps with | Install name |
 | --- | --- | --- | --- |
-| Design | [Mobile App Design](skills/mobile-app-design/SKILL.md) | Design, implement, redesign, and review mobile screens and flows with native platform behavior in mind. | `mobile-app-design` |
+| Design | [Mobile App Design](skills/mobile-app-design/SKILL.md) | Design or redesign mobile screens and flows so they look specific to the product, not templated: one clear hero, checked against the rendered screen. | `mobile-app-design` |
 | Design | [Mobile Motion](skills/mobile-motion/SKILL.md) | Pick and build SwiftUI and Compose animations by intent, with shared motion tokens, Reduce Motion, and haptics; audit existing motion. | `mobile-motion` |
-| Design | [Mobile UI Polish](skills/mobile-ui-polish/SKILL.md) | Polish and review the details of native screens (states, touch, type, numbers, corners, edges, icons) so they feel deliberate, not generic. | `mobile-ui-polish` |
+| Design | [Mobile UI Polish](skills/mobile-ui-polish/SKILL.md) | Detail pass on screens whose layout already works: states, touch, numbers and locale, type, corners, edges, icons. | `mobile-ui-polish` |
 | Maintenance | [Dev Disk Cleanup](skills/dev-disk-cleanup/SKILL.md) | Reclaim disk space on a macOS dev machine: merged worktrees, DerivedData, temp builds, simulators, and caches, with a confirmation before each deletion. | `dev-disk-cleanup` |
 
 ### External skills

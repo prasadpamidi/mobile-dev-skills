@@ -7,8 +7,8 @@ Install in Claude Code: `/plugin marketplace add prasadpamidi/mobile-dev-skills`
 ## Skills
 
 - [mobile-motion](skills/mobile-motion/SKILL.md): pick and build SwiftUI and Compose animations by intent, with shared motion tokens, springs, Reduce Motion, and haptics; audit existing motion.
-- [mobile-ui-polish](skills/mobile-ui-polish/SKILL.md): polish and review native screens: states, touch targets, typography, tabular digits, locale-aware numbers, corners, edges.
-- [mobile-app-design](skills/mobile-app-design/SKILL.md): design, implement, redesign, and review mobile screens and flows with native platform behavior.
+- [mobile-ui-polish](skills/mobile-ui-polish/SKILL.md): detail pass on screens whose layout already works: states, touch targets, typography, tabular digits, locale-aware numbers, corners, edges.
+- [mobile-app-design](skills/mobile-app-design/SKILL.md): design or redesign mobile screens and flows so they look specific to the product, not templated; checks the rendered screen.
 - [dev-disk-cleanup](skills/dev-disk-cleanup/SKILL.md): reclaim disk space on a macOS mobile-dev machine (DerivedData, simulators, worktrees, caches).
 
 ## Evidence
