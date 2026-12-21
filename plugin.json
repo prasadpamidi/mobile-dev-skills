@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mobile-dev-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Focused Agent Skills for mobile app development: design, motion, UI polish, and dev-machine maintenance.",
   "author": { "name": "Prasad Pamidi" },
   "repository": "https://github.com/prasadpamidi/mobile-dev-skills",

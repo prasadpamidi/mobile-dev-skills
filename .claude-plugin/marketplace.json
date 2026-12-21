@@ -28,7 +28,7 @@
         "./skills/mobile-app-design"
       ],
       "description": "Design, redesign, or review the look and structure of native mobile screens and flows (SwiftUI, UIKit, Jetpack Compose, React Native): layout, hierarchy, typography, color, states, and platform behavior. Use when a screen looks generic, plain, default, unfinished, or AI-generated; when asked to make it look polished, native, modern, or good; for a new screen or flow; or for a whole-screen design review. Not for web-only pages. For detail fixes on a screen whose design already works, use mobile-ui-polish.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Prasad Pamidi"
       },
@@ -58,7 +58,7 @@
         "./skills/mobile-ui-polish"
       ],
       "description": "Detail pass on native mobile UI (SwiftUI, UIKit, Jetpack Compose) whose layout already works: states, feedback, touch targets, numbers and formatting, locale, typography details, corners, edges, icons, alignment. Use when a screen \"feels off\" in the details, jumps between states, responds awkwardly to taps, or needs a pre-ship detail review. If the screen looks plain, default, or generic as a whole, or the ask is to make it look good, use mobile-app-design first; for building animations use mobile-motion.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Prasad Pamidi"
       },
